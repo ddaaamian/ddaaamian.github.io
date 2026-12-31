@@ -36,6 +36,8 @@ body *{border-radius:0!important}
 .mbtn{width:min(260px,80vw);flex:none;background:#8a3a62;color:#ffe2a8;border:3px solid #f0b060;outline:3px solid #3d2442;border-radius:8px;padding:12px;font:inherit;font-size:13px;box-shadow:inset 0 -5px 0 #5e2748;cursor:pointer}
 .mbtn:hover,.mbtn:focus-visible{background:#a84a74;transform:translateY(-2px)}
 .dialog{width:min(640px,100%);background:#3d2442;color:#fbe3b0;border:3px solid #f0b060;outline:3px solid #3d2442;border-radius:6px;padding:12px 16px;font-size:9px;line-height:2;margin-top:auto;flex:none}
+#reflect-questions label{color:#fff;background:#3d2442;padding:10px;border:3px solid #2b2529}
+#reflect-questions textarea{color:#2b2529;margin-top:8px}
 #about p{margin:0 0 8px}
 #about .essay{font:16px/1.5 "Pixelify Sans",monospace}
 .menu .mbtn{border:0;outline:0;padding:18px 12px;font-size:16px;text-shadow:2px 2px 0 #2b1a30;background:#c2497a;box-shadow:inset 0 4px 0 #ffd9a0,inset 0 -8px 0 #7a2450,inset 4px 0 0 #f0b060,inset -4px 0 0 #f0b060;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
@@ -66,7 +68,7 @@ body *{border-radius:0!important}
 #gridos-hud,#office-view{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 #minimap{position:fixed;right:8px;bottom:120px;width:120px;height:120px;border:2px solid #475569;border-radius:8px;image-rendering:pixelated;pointer-events:auto;cursor:pointer}
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800;900&display=swap');
-
+ 
         * { box-sizing: border-box; user-select: none; }
         body { margin: 0; overflow: hidden; background-color: #0b1120; font-family: 'Inter', sans-serif; touch-action: none; color: #eaf2f8; }
         .pixel-font { font-family: 'Press Start 2P', cursive; }
@@ -108,7 +110,7 @@ body *{border-radius:0!important}
         /* Scrollbars */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 4px; }
-
+ 
         /* Modal Overlays */
         #phone-modal > div, #conflict-modal > div, #endgame-modal > div {
             max-height: min(88vh, 780px); overflow-y: auto; overscroll-behavior: contain;
@@ -116,7 +118,7 @@ body *{border-radius:0!important}
     </style>
 </head>
 <body>
-
+ 
     <!-- ===================================================================== -->
     <!-- MODE 1: ISTANA GARUDA IKN — FIRST-PERSON PRESIDENTIAL OFFICE          -->
     <!-- ===================================================================== -->
@@ -190,7 +192,7 @@ body *{border-radius:0!important}
             </div>
         </footer>
     </div>
-
+ 
     <!-- ===================================================================== -->
     <!-- MODE 2: 60x60 MAINLAND JAKARTA ISOMETRIC CITY MANAGER ('GRIDOS')      -->
     <!-- ===================================================================== -->
@@ -248,7 +250,7 @@ body *{border-radius:0!important}
                 </div>
             </div>
         </header>
-
+ 
         <div class="flex flex-col gap-1 pointer-events-auto" style="position:fixed;left:8px;bottom:130px">
             <button class="theo-btn px-2 py-1 text-xs" onclick="centerCameraOnMonas()">🇮🇩 Home</button>
             <button class="theo-btn px-2 py-1 text-xs" onclick="visitAirport()">✈️ Airport</button>
@@ -276,7 +278,7 @@ body *{border-radius:0!important}
             </div>
         </footer>
     </div>
-
+ 
     <!-- ===================================================================== -->
     <!-- CUSTOM MODALS (No native alert/confirm)                               -->
     <!-- ===================================================================== -->
@@ -292,7 +294,7 @@ body *{border-radius:0!important}
             </div>
         </div>
     </div>
-
+ 
     <div id="diplo-modal" class="fixed inset-0 z-50 bg-slate-950/85 hidden items-center justify-center p-4 pointer-events-auto">
         <div class="theo-panel p-4 w-full max-w-2xl text-white">
             <h2 class="text-lg font-extrabold mb-2">🌏 International Diplomacy</h2>
@@ -301,7 +303,7 @@ body *{border-radius:0!important}
             <button onclick="closeModal('diplo-modal')" class="theo-btn w-full py-2 mt-3 font-bold">Close</button>
         </div>
     </div>
-
+ 
     <div id="trip-modal" class="fixed inset-0 z-[60] bg-slate-950/90 hidden items-center justify-center p-3 pointer-events-auto">
         <div class="theo-panel p-3 text-white text-center" style="width:min(720px,100%)">
             <div id="trip-title" class="font-extrabold mb-2"></div>
@@ -310,7 +312,7 @@ body *{border-radius:0!important}
             <button onclick="endTrip()" class="theo-btn px-4 py-2 font-bold">Skip ⏩</button>
         </div>
     </div>
-
+ 
     <div id="conflict-modal" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm hidden items-center justify-center p-4 pointer-events-auto">
         <div class="theo-panel rounded-3xl p-6 w-full max-w-md border-2 border-rose-500 shadow-2xl">
             <span class="pixel-font text-[10px] text-rose-400 block">SYNDICATE DISPUTE</span>
@@ -322,7 +324,7 @@ body *{border-radius:0!important}
             </div>
         </div>
     </div>
-
+ 
     <div id="reflect-modal" class="fixed inset-0 z-[60] bg-slate-950/85 hidden items-center justify-center p-4 pointer-events-auto">
         <div class="ad rounded-3xl w-full max-w-md">
             <div class="ad-top p-4 text-center"><div class="pixel-font text-sm">🎉 TERM COMPLETE! 🎉</div><div class="text-xl font-extrabold mt-2">What did YOU learn, President?</div></div>
@@ -335,7 +337,7 @@ body *{border-radius:0!important}
             </div>
         </div>
     </div>
-
+ 
     <div id="endgame-modal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 pointer-events-auto">
         <div class="theo-panel rounded-3xl p-6 w-full max-w-lg border-2 border-amber-400 text-center shadow-2xl">
             <span id="endgame-tag" class="pixel-font text-xs text-emerald-400 block">MANDATE ACHIEVED</span>
@@ -348,7 +350,7 @@ body *{border-radius:0!important}
             </div>
         </div>
     </div>
-
+ 
     <script>
         // --- CONSTANTS & CONFIG ---
         const GRID_SIZE = 60, MAX_DAYS = 100, TILE_W = 60, TILE_H = 30;
@@ -370,7 +372,7 @@ body *{border-radius:0!important}
             { type: 'rain', icon: '🌧️', label: 'Rain' },
             { type: 'fog', icon: '🌫️', label: 'Fog' }
         ];
-
+ 
         // --- GAME STATE ---
         let state = {
             view: 'office', day: 1, timeProgress: 0.33, weather: WEATHERS[0],
@@ -378,7 +380,7 @@ body *{border-radius:0!important}
             selectedTool: 'inspect', coalDemolished: 0, protestsActive: false,
             milestone35: false, milestone65: false, victoryShown: false
         };
-
+ 
         let grid = [], poweredGrid = [], parkAuraGrid = [];
         const UPKEEP={park:1,solar:3,wind:4,geothermal:6,hydro:5,mrt:4,biomass:5};
         const OUTPUT={solar:{sunny:1.3,cloudy:.8,rain:.5,fog:.6},wind:{sunny:.9,cloudy:1.1,rain:1.4,fog:.5}};
@@ -408,14 +410,14 @@ body *{border-radius:0!important}
         let cam = { x: 0, y: 0, zoom: 1.05 };
         let isDragging = false, dragMoved = false, startX = 0, startY = 0, lastX = 0, lastY = 0;
         let hoverR = -1, hoverC = -1, keysPressed = {};
-
+ 
         // --- WORLD GEN ---
         function initWorld() {
             grid = Array.from({length: GRID_SIZE}, () => Array(GRID_SIZE).fill('grass'));
             poweredGrid = Array.from({length: GRID_SIZE}, () => Array(GRID_SIZE).fill(false));
             parkAuraGrid = Array.from({length: GRID_SIZE}, () => Array(GRID_SIZE).fill(false));
             cars = []; smokeParticles = []; protestCrowds = [];
-
+ 
             // River
             for (let r=0; r<GRID_SIZE; r++) {
                 const riv = 28 + Math.round(Math.sin(r*0.22)*2);
@@ -432,7 +434,7 @@ body *{border-radius:0!important}
             grid[26][29]='monas'; grid[28][27]='hospital'; grid[26][31]='bank';
             grid[28][31]='market'; grid[18][17]='park'; grid[26][30]='solar';
             [[10,10],[10,52],[26,10],[26,52],[52,12],[52,50]].forEach(([r,c]) => grid[r][c]='coal');
-
+ 
             // Zoning
             for(let r=5; r<=54; r++) {
                 for(let c=5; c<=54; c++) {
@@ -458,12 +460,12 @@ body *{border-radius:0!important}
             }
             recalcSim(); centerCameraOnMonas();
         }
-
+ 
         // --- SIMULATION ---
         function recalcSim() {
             for(let r=0; r<GRID_SIZE; r++) { poweredGrid[r].fill(false); parkAuraGrid[r].fill(false); }
             let coal = 0, parks = 0, ren = 0, consumers = 0, powered = 0, parkBoosted = 0;
-
+ 
             for(let r=0; r<GRID_SIZE; r++) {
                 for(let c=0; c<GRID_SIZE; c++) {
                     const t = grid[r][c];
@@ -471,7 +473,7 @@ body *{border-radius:0!important}
                     if (t==='park') parks++;
                     if (['solar','wind','geothermal','hydro','biomass'].includes(t)) ren += (OUTPUT[t]?.[state.weather.type] ?? 1) * (state.studied?.[t]?1.5:1);
                     if (['house','apartment','market','bank','hospital'].includes(t)) consumers++;
-
+ 
                     const rad = TOOLS[t]?.rad || 0;
                     if (rad > 0) {
                         for(let dr=-rad; dr<=rad; dr++) {
@@ -485,7 +487,7 @@ body *{border-radius:0!important}
                     }
                 }
             }
-
+ 
             for(let r=0; r<GRID_SIZE; r++) {
                 for(let c=0; c<GRID_SIZE; c++) {
                     if (['house','apartment','market','bank','hospital'].includes(grid[r][c])) {
@@ -494,12 +496,12 @@ body *{border-radius:0!important}
                     }
                 }
             }
-
+ 
             const cov = consumers > 0 ? (powered/consumers)*100 : 0;
             state.cleanEnergy = Math.min(100, Math.round(cov*0.85 + ren*2.2 + state.coalDemolished*3.5));
             state.pollution = Math.round(Math.max(4, Math.min(96, (coal*11+14) + (state.smogPenalty||0) - grid.flat().filter(t=>t==='mrt').length*(state.studied?.mrt?4:2) - (state.cleanEnergy*0.48 + parks*3 + parkBoosted*0.12))));
             state.approval = Math.round(Math.max(12, Math.min(100, 48 + state.cleanEnergy*0.42 - state.pollution*0.44 + parks*2 + (state.approvalMod||0))));
-
+ 
             // Protests
             state.protestsActive = state.pollution > 65;
             protestCrowds = [];
@@ -508,7 +510,7 @@ body *{border-radius:0!important}
                     if (['road','bridge'].includes(grid[p.r][p.c])) protestCrowds.push(p);
                 });
             }
-
+ 
             // Conflicts
             if(state.cleanEnergy>=35 && !state.milestone35) {
                 state.milestone35 = true;
@@ -517,13 +519,13 @@ body *{border-radius:0!important}
                 state.milestone65 = true;
                 showConflict('Heavy Industry Pushback', 'Unions seek retraining subsidies as thermal plants phase out.');
             }
-
+ 
             if(!state.victoryShown && state.cleanEnergy>=80 && state.pollution<=25 && state.approval>=75) {
                 state.victoryShown = true; showEndgame(true);
             }
             checkMissions(); drawMinimap(); updateHUD();
         }
-
+ 
         function calculateTax() { return 360 + Math.round(state.cleanEnergy*1.8) + Math.round(state.approval*1.1); }
         function forceAdvanceDay() { state.timeProgress = 1.0; }
         
@@ -536,7 +538,7 @@ body *{border-radius:0!important}
             recalcSim(); spawnToast(canvas.width/2, canvas.height/4, `Day ${state.day}: +$${tax}M`, '#fbbf24'); save();
             if(state.day === MAX_DAYS) showEndgame(state.cleanEnergy>=80 && state.pollution<=25 && state.approval>=75);
         }
-
+ 
         // --- MATH & DRAW HELPERS ---
         function isoCoords(r,c) { return { x: (c-r)*TILE_W*0.5*cam.zoom, y: (c+r)*TILE_H*0.5*cam.zoom }; }
         function unIso(sx,sy) {
@@ -552,7 +554,7 @@ body *{border-radius:0!important}
         }
         function centerCameraOnMonas() { cam.zoom = Math.max(getMinZoom(), 1.08); const i = isoCoords(26,29); cam.x = canvas.width/2 - i.x; cam.y = canvas.height/2 - i.y; clampCamera(); }
         function adjustZoom(d) { const oz=cam.zoom; cam.zoom=Math.max(Math.min(getMinZoom(),.22), Math.min(2.15, oz+d)); const s=cam.zoom/oz; cam.x=canvas.width/2-(canvas.width/2-cam.x)*s; cam.y=canvas.height/2-(canvas.height/2-cam.y)*s; clampCamera(); }
-
+ 
         function updateHUD() {
             document.getElementById('hud-day').innerText = `Day ${Math.min(state.day,MAX_DAYS)}`;
             document.getElementById('next-day-income').innerText=`+$${calculateTax()-upkeep()}M`;
@@ -568,7 +570,7 @@ body *{border-radius:0!important}
             const cPill = document.getElementById('civic-alert-pill');
             if(state.protestsActive) cPill.classList.remove('hidden'); else cPill.classList.add('hidden');
         }
-
+ 
         function drawIsoPrism(x,y,w,h,ht,ct,cl,cr) {
             const hw=w/2, hh=h/2;
             if(ht>0) { lctx.globalCompositeOperation='destination-out'; poly(lctx,[[x,y-ht],[x+hw,y+hh-ht],[x+hw,y+hh],[x,y+h],[x-hw,y+hh],[x-hw,y+hh-ht]],'#000'); lctx.globalCompositeOperation='source-over'; }
@@ -580,7 +582,7 @@ body *{border-radius:0!important}
         }
         function drawIsoWindowL(x,y,w,h,c) { ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-w,y+w*0.5); ctx.lineTo(x-w,y+w*0.5+h); ctx.lineTo(x,y+h); ctx.fill(); }
         function drawIsoWindowR(x,y,w,h,c) { ctx.fillStyle=c; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x+w,y+w*0.5); ctx.lineTo(x+w,y+w*0.5+h); ctx.lineTo(x,y+h); ctx.fill(); }
-
+ 
         const glow=document.createElement('canvas'); glow.width=glow.height=64;
         { const g=glow.getContext('2d'), gr=g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,214,110,.7)'); gr.addColorStop(1,'rgba(255,214,110,0)'); g.fillStyle=gr; g.fillRect(0,0,64,64); }
         let lights=[];
@@ -655,7 +657,7 @@ body *{border-radius:0!important}
             for(let k=0;k<=4;k++) { const a=[p[0]+(q[0]-p[0])*k/4,p[1]+(q[1]-p[1])*k/4]; line(a,up(a,8),INK,2.6); line(a,up(a,8),'#d8d3c8',1.2); }
             line(up(p,8),up(q,8),INK,3.4); line(up(p,8),up(q,8),'#e8502f',2);
         }
-
+ 
         // --- RENDER LOOP ---
         function renderLoop(now) {
             if(!state.lastNow) state.lastNow=now;
@@ -663,15 +665,15 @@ body *{border-radius:0!important}
             const paused = speed===0 || !!document.querySelector('#conflict-modal.flex,#endgame-modal.flex,#reflect-modal.flex,#phone-modal.flex,#diplo-modal.flex,#trip-modal.flex,#tutorial.flex');
             const sdt = paused?0:dt*speed; lights=[];
             const ts = now*0.001;
-
+ 
             if(state.view === 'city') {
                 if(keysPressed['ArrowLeft']||keysPressed['KeyA']) cam.x+=10*dt*60; if(keysPressed['ArrowRight']||keysPressed['KeyD']) cam.x-=10*dt*60;
                 if(keysPressed['ArrowUp']||keysPressed['KeyW']) cam.y+=10*dt*60; if(keysPressed['ArrowDown']||keysPressed['KeyS']) cam.y-=10*dt*60;
                 clampCamera();
-
+ 
                 state.timeProgress += sdt/120; // 120 sec real-time = 1 day
                 if(state.timeProgress >= 1.0) tickDay();
-
+ 
                 cars.forEach(c => {
                     c.prog+=c.speed*sdt*60; if(c.prog>=1) {
                         c.prog=0; c.r+=c.dr; c.c+=c.dc;
@@ -679,7 +681,7 @@ body *{border-radius:0!important}
                         if(valid.length) { const p=valid[Math.floor(Math.random()*valid.length)]; c.dr=p[0]; c.dc=p[1]; } else { c.dr=-c.dr; c.dc=-c.dc; }
                     }
                 });
-
+ 
                 // DRAW CITY
                 ctx.imageSmoothingEnabled=false; ctx.fillStyle='#2f6a9a'; ctx.fillRect(0,0,canvas.width,canvas.height);
                 ctx.fillStyle='#4a86b8'; for(let k=0;k<120;k++) ctx.fillRect(((k*197+cam.x+ts*12)%canvas.width+canvas.width)%canvas.width, ((k*113+cam.y)%canvas.height+canvas.height)%canvas.height, 12, 2);
@@ -688,18 +690,18 @@ body *{border-radius:0!important}
                 ctx.save(); ctx.translate(cam.x, cam.y);
                 drawNeighbours(ts);
                 const z = cam.zoom, hr = state.timeProgress*24, isNight = hr<6||hr>18;
-
+ 
                 let pSet = null; const activeT = TOOLS[state.selectedTool];
                 if(activeT?.rad>0 && hoverR>=0 && hoverC>=0) {
                     pSet=new Set(); for(let dr=-activeT.rad; dr<=activeT.rad; dr++) for(let dc=-activeT.rad; dc<=activeT.rad; dc++) if(Math.hypot(dr,dc)<=activeT.rad) pSet.add(`${hoverR+dr},${hoverC+dc}`);
                 }
-
+ 
                 const rList = [];
                 for(let r=0; r<GRID_SIZE; r++) {
                     for(let c=0; c<GRID_SIZE; c++) {
                         const t = grid[r][c], i = isoCoords(r,c), w = TILE_W*z, h = TILE_H*z;
                         if(i.x+cam.x<-100 || i.x+cam.x>canvas.width+100 || i.y+cam.y<-100 || i.y+cam.y>canvas.height+100) continue;
-
+ 
                         const n=(r*31+c*17+r*c*7)%97;
                         if(t==='water') { stamp(WATER,i.x,i.y+Math.sin(ts*2.5+r)*z,z); }
                         else if(t==='grass') { stamp(GRASS[n%8],i.x,i.y,z); if(Math.sin(r*.7)+Math.cos(c*.55)>.9 ? n%3>0 : n%13===0) rList.push({r,c,x:i.x,y:i.y,t:n%19===0?'stone':'tree',v:n%11===0?2:n%7===0?1:n%5===0?3:n%2?0:4}); }
@@ -707,24 +709,24 @@ body *{border-radius:0!important}
                         else if(t==='bridge') { drawBridge(i.x,i.y,r,c,w,h);
                             edges(i.x,i.y-6*z,w,h).forEach(([dr,dc,p,q],e)=>{ if(isRoad(r+dr,c+dc)) return; if(e===1||e===2) rList.push({r,c,x:i.x,y:i.y,t:'rail',p,q}); else drawRail(i.x,i.y,p,q); }); }
                         else rList.push({r,c,x:i.x,y:i.y,t});
-
+ 
                         if(pSet?.has(`${r},${c}`)) {
                             ctx.fillStyle = state.selectedTool==='park'?'rgba(74,222,128,0.3)':'rgba(56,189,248,0.3)';
                             ctx.beginPath(); ctx.moveTo(i.x, i.y); ctx.lineTo(i.x+w/2, i.y+h/2); ctx.lineTo(i.x, i.y+h); ctx.lineTo(i.x-w/2, i.y+h/2); ctx.fill();
                         }
                     }
                 }
-
+ 
                 cars.forEach(c => { const i = isoCoords(c.r+c.dr*c.prog, c.c+c.dc*c.prog); rList.push({r:c.r,c:c.c, x:i.x, y:i.y+TILE_H*0.3*z-(grid[c.r][c.c]==='bridge'?6*z:0), t:'car', col:c.color}); });
                 protestCrowds.forEach(p => { const i = isoCoords(p.r, p.c); rList.push({r:p.r,c:p.c, x:i.x, y:i.y+TILE_H*0.4*z, t:'protest', sign:p.sign}); });
                 rList.sort((a,b) => (a.r+a.c+ (['apartment','bank','hospital'].includes(a.t)?0.3:0.1)) - (b.r+b.c+ (['apartment','bank','hospital'].includes(b.t)?0.3:0.1)));
-
+ 
                 for(const it of rList) {
                     const t=it.t, x=it.x, y=it.y, cy=y+TILE_H*0.2*z, w=TILE_W*z, h=TILE_H*z;
                     const isCons = ['house','apartment','market','bank','hospital'].includes(t);
                     const pow = isCons && poweredGrid[it.r][it.c];
                     const wG = pow ? (isNight?'#fef08a':'#fde047') : (isNight?'#475569':'#bae6fd');
-
+ 
                     if(!['car','protest','park','rail'].includes(t)) { ctx.fillStyle='rgba(2,20,15,.3)'; ctx.beginPath(); ctx.ellipse(x+8*z,cy+h*0.5,w*0.42,h*0.34,0,0,7); ctx.fill(); }
                     if(pow) lights.push([x+cam.x,cy+cam.y,30*z]);
                     const sd=it.r*7+it.c*3;
@@ -785,14 +787,14 @@ body *{border-radius:0!important}
                         ctx.fillStyle='#b91c1c'; ctx.font=`bold ${7*z}px Inter`; ctx.textAlign='center'; ctx.fillText(it.sign, x, y-17*z-b);
                     }
                 }
-
+ 
                 for(let i=smokeParticles.length-1; i>=0; i--) {
                     const sp=smokeParticles[i]; sp.x+=sp.vx*z; sp.y+=sp.vy*z; sp.age+=0.016;
                     if(sp.age>=1) smokeParticles.splice(i,1); else { ctx.fillStyle=`rgba(51,65,85,${(1-sp.age)*0.5})`; ctx.beginPath(); ctx.arc(sp.x,sp.y,(4+sp.age*10)*z,0,Math.PI*2); ctx.fill(); }
                 }
-
+ 
                 ctx.restore();
-
+ 
                 // Weather & Night
                 if(state.weather.type==='rain') {
                     ctx.fillStyle='rgba(100,116,139,0.2)'; ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -800,14 +802,14 @@ body *{border-radius:0!important}
                     for(let i=0;i<200;i++) { const rx=Math.sin(i)*10000, ry=Math.cos(i)*10000, x=((rx-ts*400)%canvas.width+canvas.width)%canvas.width, y=((ry+ts*700)%canvas.height+canvas.height)%canvas.height; ctx.moveTo(x,y); ctx.lineTo(x-2,y+8); }
                     ctx.stroke(); ctx.restore();
                 } else if(state.weather.type==='fog') { ctx.fillStyle='rgba(226,232,240,0.3)'; ctx.fillRect(0,0,canvas.width,canvas.height); }
-
+ 
                 let nA=0; if(hr<5||hr>19) nA=0.55; else if(hr>=5&&hr<=6.5) nA=0.55*(1-(hr-5)/1.5); else if(hr>=17.5&&hr<=19) nA=0.55*((hr-17.5)/1.5);
                 if(nA>0) { ctx.fillStyle=`rgba(15,23,42,${nA})`; ctx.fillRect(0,0,canvas.width,canvas.height); }
                 if(state.pollution>50) { ctx.fillStyle=`rgba(120,78,42,${Math.min(0.24, ((state.pollution-50)/50)*0.24)})`; ctx.fillRect(0,0,canvas.width,canvas.height); }
-
+ 
                 if(nA>0) { const k=Math.min(1,nA/.55); ctx.globalAlpha=k; ctx.drawImage(lit,0,0); ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=.5*k; ctx.drawImage(lit,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
                 if(nA>0) { ctx.globalCompositeOperation='lighter'; ctx.globalAlpha=nA*1.4; lights.forEach(([x,y,s])=>ctx.drawImage(glow,x-s,y-s,s*2,s*2)); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over'; }
-
+ 
                 // Crosshair: green = can build, red = cannot, white = inspect
                 if(state.view==='city' && grid[hoverR]?.[hoverC]) {
                     const k=state.selectedTool, t=grid[hoverR][hoverC], g={r:hoverR,c:hoverC}, z=cam.zoom;
@@ -822,25 +824,25 @@ body *{border-radius:0!important}
                         ctx.stroke();
                     }
                 }
-
+ 
                 drawSky(hr,ts);
-
+ 
                 // Toasts
                 for(let i=floatingToasts.length-1; i>=0; i--) {
                     const ft=floatingToasts[i]; ft.y-=0.9; ft.age+=0.018;
                     if(ft.age>=1) floatingToasts.splice(i,1); else { ctx.globalAlpha=1-ft.age; ctx.font='800 14px Inter'; ctx.textAlign='center'; ctx.fillStyle='#0f172a'; ctx.fillText(ft.t,ft.x+1,ft.y+1); ctx.fillStyle=ft.c; ctx.fillText(ft.t,ft.x,ft.y); ctx.globalAlpha=1; }
                 }
-
+ 
                 if(now-hudAt>250) { hudAt=now; updateHUD(); }
-
-
+ 
+ 
             } else {
                 drawOffice(ts);
                 document.getElementById('office-day-badge').innerText = `Day ${state.day} / ${MAX_DAYS}`;
             }
             requestAnimationFrame(renderLoop);
         }
-
+ 
         // --- INTERACTION ---
         function selectTool(k) {
             state.selectedTool=k;
@@ -849,7 +851,7 @@ body *{border-radius:0!important}
             document.getElementById('hover-info-pill').innerText = `${TOOLS[k].label}: ${TOOLS[k].desc}`;
         }
         function spawnToast(x,y,t,c) { floatingToasts.push({x,y,t,c,age:0}); }
-
+ 
         canvas.addEventListener('pointerdown', e=>{ if(!e.isPrimary) return; hoverR=unIso(e.clientX,e.clientY).r; hoverC=unIso(e.clientX,e.clientY).c; isDragging=true; dragMoved=false; startX=lastX=e.clientX; startY=lastY=e.clientY; });
         window.addEventListener('pointermove', e=>{ if(!e.isPrimary) return;
             if(state.view!=='city') return;
@@ -892,7 +894,7 @@ body *{border-radius:0!important}
             if(e.code==='Space') { e.preventDefault(); setSpeed(speed?0:1); }
             const k=Object.keys(TOOLS)[+e.key-1]; if(k) selectTool(k); });
         window.addEventListener('keyup', e=>keysPressed[e.code]=false);
-
+ 
         // --- UI & MODALS ---
         function enterGridOS() { state.view='city'; document.getElementById('office-view').classList.add('hidden'); document.getElementById('gridos-hud').classList.remove('hidden'); document.getElementById('gridos-hud').classList.add('flex'); centerCameraOnMonas(); recalcSim(); }
         function returnToOffice() { state.view='office'; document.getElementById('gridos-hud').classList.add('hidden'); document.getElementById('gridos-hud').classList.remove('flex'); document.getElementById('office-view').classList.remove('hidden'); }
@@ -932,7 +934,7 @@ body *{border-radius:0!important}
             state = { view:'city', day:1, timeProgress:0.33, weather:WEATHERS[0], lastNow:0, budget:2000, cleanEnergy:14, pollution:72, approval:44, selectedTool:'inspect', coalDemolished:0, protestsActive:false, milestone35:false, milestone65:false, victoryShown:false };
             selectTool('inspect'); initWorld(); save();
         }
-
+ 
         // --- END-OF-GAME REFLECTION ---
         const QUESTIONS=['Which decision changed your city the most, and why?','What trade-off did you face between budget, clean air and public approval?','What would you do differently, and what does this teach about real cities like Jakarta?'];
         const results=()=>({day:Math.min(state.day,MAX_DAYS), cleanEnergy:state.cleanEnergy, goalCleanAtLeast:80, pollution:state.pollution, goalPollutionAtMost:25, approval:state.approval, goalApprovalAtLeast:75, budget:state.budget, coalDemolished:state.coalDemolished, parks:count('park'), solar:count('solar'), wind:count('wind'), geothermal:count('geothermal'), hydro:count('hydro'), mrt:count('mrt'), missionsDone:MISSIONS.filter((m,i)=>state.done?.[i]).map(m=>m[0])});
@@ -960,7 +962,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             } catch(e) { out.textContent='Grading did not finish. Your answers are still here, so try again in a moment.'; }
             btn.disabled=false;
         }
-
+ 
         // --- MENU, DECORATION, SUN AND MOON ---
         var hudAt=0;
         function startNew(b) {
@@ -1059,7 +1061,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             ctx.fillStyle='rgba(90,130,230,.08)'; ctx.fillRect(0,0,W,H);
             ctx.fillStyle='#eef3ff'; ctx.beginPath(); ctx.arc(x,y,20,Math.PI*.35,Math.PI*1.65); ctx.quadraticCurveTo(x-10,y,x+Math.cos(Math.PI*.35)*20,y+Math.sin(Math.PI*.35)*20); ctx.fill();
         }
-
+ 
         // --- DIPLOMACY ---
         const NATIONS=[
             {flag:'🇩🇰',name:'Denmark',tech:'wind',cost:150,lesson:'Wind power. Your turbines produce 50% more.'},
@@ -1085,7 +1087,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             if(act!=='import') { state.level||={}; state.level[n.name]=Math.min(5,(state.level[n.name]||0)+1); }
             beep(880); recalcSim(); save(); openDiplomacy();
         }
-
+ 
         // --- DETAILED PLANE, SHIP AND AIRPORT SPRITES ---
         const PLANE=sprite(68,30,p=>{ p(8,3,'#c2302a',7,12); p(10,2,'#c2302a',4,1); p(10,6,'#fff',3,4); p(4,17,'#b9c4d0',12,2);
             p(8,13,'#f4f1e8',48,8); p(56,14,'#f4f1e8',5,7); p(61,16,'#f4f1e8',3,4); p(10,20,'#b9c4d0',46,2); p(8,17,'#c2302a',52,2);
@@ -1108,7 +1110,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             put(ctx,PORT,x+12*k,y-22*k,1.35*k); put(ctx,PLANE,...Q(55,15),.9*k,true);
             const t=(ts*.12+seed*.3)%1, a=-90+t*t*190, lift=Math.max(0,t-.6)*160*k, [px,py]=Q(a,64); put(ctx,PLANE,px,py-12*k-lift,1.1*k);
         }
-
+ 
         // --- TRIPS: COUNTRY VIEWS, AIRPORT, HARBOUR ---
         let tg, trip=null;
         const T=(x,y,w,h,c)=>{ tg.fillStyle=c; tg.fillRect(Math.round(x),Math.round(y),w,h); };
@@ -1166,7 +1168,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             requestAnimationFrame(tripFrame);
         }
         function endTrip() { if(!trip) return; const {i,act}=trip; trip=null; closeModal('trip-modal'); applyDeal(i,act); }
-
+ 
         // --- WORLD MAP: islands separated by sea, each with airport and harbour ---
         var mapOn=false;
         const SHAPES={"Indonesia":[[175.0,122.0,177.1,123.8,174.0,126.0,172.8,127.9,171.6,125.6,169.8,124.3,167.4,123.6,169.7,122.2,172.4,121.2,175.0,122.0],[93.2,65.7,94.7,70.2,96.0,72.6,100.0,73.6,98.2,76.3,95.9,76.8,92.9,75.7,92.3,72.9,91.0,70.2,87.2,69.7,85.4,68.3,87.4,67.0,88.1,64.9,90.2,66.2,92.0,64.3],[241.6,90.7,241.8,93.1,239.9,94.3,241.3,96.5,239.5,98.4,238.4,100.4,236.4,99.3,237.7,96.9,238.4,94.6,238.8,91.3,240.4,89.4],[348.4,65.0,351.8,65.5,354.7,65.6,359.1,66.3,356.9,67.6,354.6,67.4,351.7,66.4,348.5,65.7],[308.0,51.3,312.0,52.5,309.7,54.4,306.9,51.9,307.9,53.9,305.7,54.4,303.0,53.1,305.3,51.8,308.0,51.3],[11.1,5.9,14.1,5.5,17.1,6.1,19.4,5.8,21.5,7.5,23.2,8.9,24.1,11.0,26.1,12.9,26.5,15.7,29.5,17.2,31.3,19.1,33.7,20.2,36.9,22.5,40.1,25.3,42.0,28.3,43.9,30.3,45.4,32.2,47.9,34.0,48.0,31.8,51.5,33.0,53.0,36.0,55.4,36.8,58.3,38.7,59.8,41.3,61.5,43.9,65.5,45.0,67.3,47.0,64.9,48.7,67.7,47.8,69.7,46.8,71.8,47.9,73.2,49.7,71.9,51.8,70.6,53.6,70.5,55.9,71.8,58.1,74.9,59.7,77.2,60.4,79.1,62.1,79.6,65.1,80.4,67.9,82.4,68.9,81.3,71.9,83.5,72.0,86.7,71.7,89.3,72.8,92.0,76.3,93.3,78.2,92.1,80.8,91.7,83.6,91.7,87.0,92.1,90.7,92.2,94.7,91.7,100.5,89.5,100.8,87.6,99.4,85.8,100.9,81.5,99.1,81.9,101.7,79.2,100.6,77.3,98.7,74.5,95.3,70.7,93.0,68.4,91.1,63.1,87.2,60.0,83.1,56.7,80.5,54.6,78.7,53.2,76.4,51.4,74.3,49.0,71.6,48.2,68.0,45.0,62.5,43.4,58.4,41.5,56.0,39.5,54.0,38.3,51.5,35.0,49.4,33.0,47.3,31.5,42.3,30.3,38.3,28.6,35.1,24.3,32.2,21.7,31.4,20.5,28.0,18.3,25.4,16.6,22.8,14.8,20.2,11.0,18.6,9.2,16.7,6.5,14.3,3.0,10.8,1.4,8.1,0.0,5.4,0.3,3.0,2.8,2.4,5.6,3.4,8.0,5.3,11.1,5.9],[237.9,125.9,235.2,126.9,232.8,127.0,229.8,128.1,227.6,127.7,225.4,128.6,222.9,128.7,220.7,128.0,216.7,127.7,214.1,127.7,212.4,126.0,214.9,123.9,217.1,122.9,219.3,122.7,221.6,123.5,225.0,124.8,227.3,125.6,230.0,124.9,233.4,126.0,235.6,124.7,237.6,123.7,238.5,121.4,239.8,123.5,238.4,125.5],[214.1,132.5,216.1,134.0,218.3,135.1,219.9,137.1,219.9,139.8,217.7,140.5,215.2,139.7,213.4,137.7,210.6,136.0,206.1,135.4,205.7,133.1,208.0,132.5,210.7,132.4,213.5,131.9],[198.9,123.4,201.1,123.0,203.0,124.2,205.3,123.6,206.0,125.8,203.9,126.8,201.0,128.1,198.5,127.9,195.7,128.7,192.7,129.4,190.1,129.6,187.9,130.0,186.3,128.4,186.6,125.8,188.8,124.5,191.3,124.3,193.6,124.6,195.2,126.8,197.8,126.3,195.3,123.6,196.2,121.4,198.6,122.9],[256.6,42.6,254.9,44.1,253.4,46.4,251.3,47.8,246.8,48.6,242.9,48.5,240.9,47.0,234.0,47.1,230.2,47.4,227.3,46.9,223.0,47.4,220.3,46.8,217.2,47.3,215.3,49.8,214.5,52.0,214.5,55.0,216.3,58.8,218.7,60.3,220.0,63.1,223.2,63.4,225.3,60.9,227.4,58.7,230.3,59.4,232.7,58.5,236.1,57.8,239.3,57.8,241.7,56.2,243.8,57.4,243.7,59.6,241.5,59.1,238.9,59.3,237.2,61.4,234.4,64.2,230.3,65.9,228.5,67.7,226.3,67.1,227.8,69.9,230.2,71.5,231.6,74.3,234.0,76.5,235.0,79.0,233.8,81.8,235.2,83.7,236.8,85.3,238.8,86.5,239.2,89.0,236.8,89.5,233.2,90.2,232.1,92.8,229.3,93.0,227.2,91.8,227.5,88.4,227.5,86.1,222.1,82.1,223.2,79.0,223.4,76.2,221.8,74.2,218.9,74.9,216.4,76.8,217.3,79.4,217.9,83.4,217.3,86.7,217.5,89.5,217.6,92.2,216.8,94.3,217.5,98.0,214.8,99.6,212.6,100.3,210.3,99.9,208.7,98.3,209.2,95.3,210.0,92.4,210.8,89.6,210.9,86.2,209.8,83.9,209.6,81.7,205.5,81.9,204.1,79.7,204.3,76.6,204.3,74.2,206.3,72.8,207.0,69.8,208.3,68.0,208.2,65.6,208.6,62.0,209.9,59.1,211.7,57.1,211.8,52.0,212.6,49.6,213.5,47.4,214.7,45.2,216.5,42.8,218.7,44.1,220.4,42.7,221.7,40.4,224.7,40.3,227.0,41.2,230.4,41.8,235.3,42.4,238.4,43.8,240.8,43.1,247.6,44.0,251.3,42.4,253.5,40.6,255.4,38.7,257.1,36.7,259.6,38.2,257.8,41.0],[105.2,103.3,106.9,104.9,109.6,105.3,111.8,105.9,114.3,106.6,115.9,109.6,118.5,110.3,121.9,110.8,124.4,110.6,127.4,111.2,129.7,111.0,132.5,111.1,133.7,108.2,136.3,107.1,137.9,109.1,140.7,108.9,142.9,110.0,145.1,110.3,147.9,111.0,150.3,112.4,151.7,114.2,152.1,116.7,156.0,118.2,160.3,118.0,162.8,117.4,165.8,118.6,165.8,122.9,166.4,125.5,163.9,126.1,159.9,124.8,156.1,123.1,153.1,123.8,150.4,124.1,146.4,123.4,141.2,123.3,137.3,122.7,133.4,121.9,128.5,119.7,121.9,118.1,119.4,118.1,115.8,118.1,112.8,118.7,110.2,118.2,107.4,116.9,104.7,116.0,99.1,115.6,97.2,114.0,95.2,111.3,93.0,110.7,90.1,110.7,87.5,110.6,89.9,109.1,91.4,107.4,92.2,104.3,94.0,102.5,96.4,103.1,99.2,103.6,101.4,103.9,103.4,102.9],[124.3,33.6,124.5,37.2,126.4,39.1,128.5,40.9,130.2,42.6,132.8,43.6,135.6,42.4,138.6,42.2,140.9,42.6,143.2,42.5,145.5,41.3,146.4,38.8,149.0,37.7,153.0,37.6,156.6,39.7,158.9,40.5,161.3,38.8,164.6,38.5,166.9,38.5,168.1,35.5,169.0,33.4,170.6,30.8,172.4,29.4,171.7,27.3,173.0,25.0,175.1,24.1,175.8,21.3,175.7,18.9,176.3,15.8,178.2,13.6,180.7,13.5,183.1,13.9,185.6,13.5,189.1,13.6,192.1,14.9,193.1,17.1,194.8,18.8,192.6,18.9,189.7,19.7,191.2,21.5,191.9,23.8,193.7,25.6,195.0,27.4,197.2,30.6,195.9,33.1,197.6,36.5,200.9,38.9,204.3,41.7,203.4,44.0,199.6,43.9,197.0,42.2,195.6,44.4,193.0,48.3,192.2,53.0,192.9,56.0,191.3,58.8,188.8,60.9,186.4,61.5,184.8,63.6,182.4,66.1,183.2,69.0,184.4,71.2,183.4,73.3,182.6,75.8,181.0,77.5,180.0,80.3,179.2,82.4,173.1,85.1,168.3,87.4,167.5,83.4,166.8,80.5,164.3,80.4,161.9,80.7,159.7,81.2,158.8,79.0,156.5,79.4,153.8,76.7,153.3,78.9,150.1,80.7,147.4,80.0,144.5,81.9,143.5,79.9,143.2,77.3,140.5,77.0,136.6,77.7,134.6,76.7,130.8,76.7,129.5,74.6,128.6,70.6,128.2,68.1,127.7,65.5,127.3,62.3,125.6,60.0,122.7,58.8,121.0,56.2,119.9,53.5,120.5,51.3,119.4,49.0,118.1,46.6,118.0,44.3,118.5,41.4,119.3,38.8,121.2,36.4,124.3,33.6],[281.3,43.9,283.3,42.2,284.9,40.5,287.2,38.1,289.5,37.6,289.7,41.6,286.6,43.4,287.0,45.7,289.3,46.8,290.7,48.6,288.3,48.3,285.5,47.6,282.9,47.4,282.8,49.9,283.4,53.4,284.4,55.4,285.8,57.6,283.7,56.9,282.6,54.9,280.9,53.3,280.8,50.9,281.1,48.7,279.7,47.0,279.8,44.8,278.6,41.3,279.6,38.5,280.4,35.2,282.7,32.7,282.6,35.3,283.8,37.5,283.7,39.7,280.6,42.4],[298.7,76.1,300.7,77.1,303.4,77.1,305.7,78.4,306.6,80.7,307.7,84.7,303.9,82.7,300.9,81.4,297.5,80.0,295.0,80.8,291.8,80.1,289.3,80.7,287.1,80.9,285.5,79.0,283.2,81.1,284.5,76.7,288.4,75.9,291.4,76.0,293.7,76.7,295.9,75.4,298.7,76.1],[273.6,78.0,275.6,79.7,276.8,82.7,274.2,83.9,272.0,84.4,269.7,83.4,267.7,82.3,266.4,80.3,268.0,78.5,271.0,77.8,273.6,78.0],[256.2,128.8,258.1,130.4,257.1,132.6,256.4,135.1,254.2,137.2,252.4,138.7,249.6,139.6,246.9,141.0,244.7,140.3,244.7,138.1,245.3,135.4,247.1,133.2,249.4,132.9,251.8,132.0,253.8,130.3,255.9,129.0],[373.1,123.0,371.0,124.1,368.3,123.9,365.8,124.2,367.2,120.0,368.9,117.5,371.4,115.8,373.6,115.2,375.8,115.5,377.3,118.0,375.4,121.1,373.1,123.0],[395.9,73.9,395.8,77.3,395.8,80.8,395.7,84.4,395.6,87.9,395.5,91.4,395.4,94.9,395.2,98.5,395.1,102.0,394.9,105.5,393.9,108.6,394.7,111.1,394.5,114.3,394.4,117.9,394.2,121.4,394.0,124.9,393.8,128.4,391.1,128.0,389.7,126.0,386.6,123.2,386.9,120.0,385.2,121.5,382.8,121.7,380.5,122.3,377.9,121.9,376.7,119.9,377.8,117.9,376.5,115.2,379.1,113.6,376.3,113.1,374.2,111.4,376.5,110.7,375.2,108.7,373.1,106.3,372.0,102.8,372.4,100.5,370.2,100.8,370.1,98.6,367.8,97.3,363.7,94.7,361.3,94.0,357.8,93.0,354.3,91.6,352.3,90.5,350.1,90.1,347.8,89.8,341.8,87.6,343.0,85.4,340.5,85.7,337.6,85.5,335.6,84.4,333.7,82.9,332.7,79.9,334.1,77.7,332.4,80.4,331.1,82.6,330.1,85.1,328.3,86.5,325.9,86.4,324.9,84.4,325.6,82.0,324.6,79.8,322.9,78.4,321.1,77.0,318.6,76.5,320.2,74.5,323.1,74.9,325.9,74.3,327.9,72.5,330.4,73.0,332.5,73.8,334.1,72.2,334.8,69.9,331.1,70.5,328.8,70.4,326.5,70.9,323.7,70.7,320.9,70.7,318.9,68.9,317.7,66.1,315.9,64.6,312.1,63.3,309.5,63.6,310.9,61.8,311.8,59.5,313.6,58.0,316.6,57.3,318.7,55.9,321.7,54.3,325.7,54.9,329.3,56.7,333.2,57.7,335.8,57.9,336.6,60.8,337.8,63.1,336.8,65.3,336.8,68.3,337.2,71.3,338.6,74.0,340.9,73.2,341.5,76.7,343.1,79.1,346.2,80.5,348.9,79.6,351.5,77.2,352.7,75.2,354.9,73.6,355.9,71.4,358.2,70.5,362.2,69.5,362.6,67.2,364.9,65.9,366.9,64.8,369.5,64.1,375.9,66.8,378.2,68.3,381.1,69.4,385.7,71.6,388.9,71.6,392.9,72.4,395.9,73.9],[161.1,112.9,158.5,113.6,155.5,113.8,151.8,113.2,152.7,111.1,162.2,110.8,161.1,112.9]],"Japan":[[144.0,12.1,148.3,13.5,150.7,13.2,153.2,10.2,152.9,12.4,152.4,15.1,153.8,17.8,155.9,18.9,153.9,20.6,152.0,21.8,149.5,22.3,146.1,22.8,143.9,25.2,142.8,27.6,142.5,30.1,140.0,29.4,137.3,28.2,134.5,26.3,130.1,25.7,127.5,27.5,125.6,25.6,123.4,26.7,124.7,29.3,127.3,30.6,128.5,32.5,125.7,32.0,124.4,34.2,122.2,35.3,121.7,33.1,121.7,29.9,120.2,28.0,120.2,25.4,122.4,23.5,123.9,21.3,123.1,19.1,125.6,19.9,127.9,20.2,129.5,18.5,129.2,16.2,130.3,13.8,130.5,10.8,130.9,6.9,129.8,4.0,129.6,1.4,131.5,0.2,134.4,3.3,136.5,6.0,139.0,8.5,141.9,10.7,144.0,12.1],[61.7,103.3,64.0,103.1,64.2,106.1,66.8,106.3,66.9,108.7,65.5,112.0,64.5,114.4,63.7,117.2,63.2,120.0,62.3,122.3,60.0,122.6,58.9,124.9,58.1,122.5,58.3,120.0,56.3,121.9,56.6,124.3,54.2,123.5,54.8,120.6,54.1,118.5,54.2,116.2,56.1,114.5,57.5,111.8,56.2,108.9,54.8,107.0,54.2,109.8,51.7,111.8,50.7,109.6,50.6,106.9,52.1,105.2,53.9,103.8,56.4,102.1,58.1,100.6,60.5,101.8],[84.7,97.6,86.7,99.4,86.1,102.2,84.3,103.9,83.4,106.4,81.8,104.6,79.4,104.1,76.9,105.4,75.9,107.8,74.6,109.9,72.1,110.6,71.1,108.4,71.3,106.0,68.2,105.6,70.3,104.1,72.3,102.5,73.4,99.9,75.9,100.5,78.3,100.1,79.3,97.7,81.8,96.8,84.7,97.6],[129.7,35.9,131.0,38.3,131.2,40.5,132.3,43.2,134.1,45.3,135.3,48.1,135.8,50.7,135.6,54.6,134.3,56.5,133.4,59.7,132.5,61.8,129.9,63.8,130.1,66.7,130.8,69.8,130.8,72.8,129.8,74.8,128.5,78.1,128.3,80.5,129.8,83.8,127.8,86.7,127.5,89.2,125.2,90.8,123.7,89.1,124.8,86.9,122.2,87.6,122.4,89.9,120.2,88.6,118.5,90.3,118.4,92.6,117.1,94.4,116.4,92.2,115.7,90.1,113.7,91.9,112.1,94.7,109.7,94.2,107.4,94.1,104.0,94.8,105.5,93.1,103.3,92.6,102.1,90.7,100.5,93.0,102.5,95.8,100.4,97.6,98.4,99.0,97.1,101.8,94.4,104.3,92.2,103.0,90.6,100.7,90.3,98.2,91.5,96.2,89.6,94.4,87.4,93.2,84.8,93.6,82.7,94.7,79.9,95.6,77.4,96.5,75.1,97.0,72.5,97.7,70.1,97.0,69.2,99.6,66.1,99.4,63.5,99.8,61.1,99.6,59.8,97.6,61.6,96.3,63.8,95.8,66.0,94.0,68.4,92.0,71.0,89.8,73.0,87.5,76.3,86.3,78.7,86.8,81.2,86.9,83.7,86.5,88.5,85.4,90.8,84.7,93.5,86.7,95.7,85.9,96.5,83.6,97.4,80.5,100.1,77.5,101.4,74.2,101.9,70.5,104.4,69.5,103.4,71.9,103.2,74.2,104.9,75.9,106.7,74.2,109.4,73.2,111.5,72.3,113.7,70.4,115.1,68.1,118.3,65.1,119.5,62.8,120.3,59.9,121.6,57.5,122.2,54.5,123.0,52.4,122.9,50.0,120.7,48.5,122.2,46.6,122.0,44.2,121.8,42.0,123.8,40.4,123.9,37.7,126.4,40.0,129.3,40.1,129.9,37.3,127.0,37.9,127.3,35.4,129.7,35.9]],"Brazil":[[60.4,35.0,62.6,37.0,64.9,39.0,67.4,38.8,69.6,37.5,72.1,38.3,74.3,37.5,76.4,35.6,79.0,34.7,80.7,33.2,83.5,32.3,84.7,30.2,86.7,28.5,89.1,27.2,90.8,25.3,87.8,24.5,85.1,24.1,85.0,21.3,83.5,17.8,83.5,15.3,80.6,11.8,78.4,8.9,80.5,9.7,83.3,9.7,85.3,11.5,87.7,11.5,90.8,11.4,92.9,13.0,95.3,14.4,96.4,11.4,98.7,9.7,101.5,10.1,104.4,9.2,106.7,8.4,109.1,6.4,111.5,6.3,112.9,4.6,114.7,3.2,114.4,0.8,116.6,0.4,118.9,0.2,120.2,2.3,119.9,4.5,120.9,6.7,122.5,8.4,123.4,10.7,122.9,13.1,121.5,15.6,120.5,18.8,120.1,21.6,121.0,25.1,122.2,27.2,122.6,29.5,124.5,31.4,126.7,33.7,128.9,34.3,131.4,34.5,133.2,32.9,135.3,32.0,137.5,31.3,140.0,30.8,142.4,29.0,145.0,28.1,147.4,29.3,149.8,29.1,152.7,29.3,155.0,29.5,154.5,26.9,154.7,23.9,157.0,24.7,160.0,24.4,162.1,23.5,164.4,24.4,166.7,25.4,169.5,26.9,172.5,26.2,174.8,25.7,177.5,25.4,180.0,26.5,182.6,25.5,184.3,23.7,185.4,20.8,186.2,18.6,187.9,16.4,189.3,14.0,190.8,12.0,193.1,8.9,196.1,10.1,197.3,13.8,197.5,17.1,199.5,22.6,200.3,25.0,201.0,27.1,202.7,29.7,205.1,30.1,207.1,31.2,207.5,34.6,206.3,36.5,204.2,38.4,202.7,40.1,200.2,43.7,197.2,45.9,195.4,47.2,193.7,50.0,191.9,52.2,191.8,54.4,190.0,55.8,187.4,57.4,184.6,58.7,187.6,59.8,189.8,59.4,192.4,57.7,195.4,56.2,197.8,54.6,199.4,56.2,199.9,58.5,200.7,60.9,203.2,63.1,205.2,62.1,207.5,61.8,210.3,61.8,212.6,60.6,211.9,62.7,211.0,65.4,210.1,68.0,211.8,65.9,213.5,62.2,217.9,58.5,220.0,59.6,219.9,57.1,221.4,54.6,222.9,52.5,225.1,51.6,227.9,51.4,230.4,51.2,232.5,52.1,234.7,52.9,236.9,54.3,239.5,54.6,241.6,55.9,244.5,57.3,247.0,59.2,249.4,58.3,251.5,60.1,253.6,61.6,253.7,63.9,252.9,66.2,254.9,64.4,254.2,66.5,253.4,68.8,252.4,72.9,254.8,71.1,256.0,67.6,257.0,70.0,259.2,68.0,263.4,67.3,267.9,67.0,270.1,68.1,273.8,69.8,276.0,69.9,278.4,70.0,280.5,70.9,282.9,70.6,285.7,70.5,289.2,69.9,293.6,70.4,296.6,72.1,298.9,73.3,301.8,75.0,304.6,77.3,307.3,79.2,310.0,82.2,312.1,83.8,316.3,86.5,319.3,88.4,322.4,89.8,326.1,89.8,331.4,90.1,334.0,93.9,334.7,96.9,335.0,99.3,336.2,104.5,337.1,108.8,336.5,111.5,336.6,113.9,335.3,118.5,333.4,123.1,331.7,125.7,329.4,128.4,327.3,129.9,325.2,133.0,322.1,136.5,320.0,137.5,317.3,139.5,315.9,141.5,313.8,144.3,312.4,146.7,310.3,150.6,307.8,153.8,305.2,157.0,303.0,158.0,301.8,155.3,300.7,157.6,298.9,160.7,297.6,163.5,297.9,167.0,297.3,172.7,297.5,175.2,297.4,177.9,297.7,180.6,298.0,183.0,297.1,186.0,296.1,188.8,295.4,191.0,294.9,193.4,294.3,195.8,294.4,198.6,292.2,201.0,290.0,203.9,289.0,207.3,288.9,212.8,288.0,215.4,286.1,216.8,284.8,218.8,284.1,220.9,282.3,224.0,280.5,225.9,278.4,228.0,276.3,232.1,276.5,235.7,271.4,238.5,268.0,241.5,267.8,243.8,262.9,244.6,259.9,244.8,259.1,242.7,257.8,245.0,255.3,245.5,252.3,246.0,248.6,245.1,246.1,246.0,243.8,248.4,241.6,250.1,239.7,251.7,236.5,251.7,230.0,254.7,225.9,258.0,222.2,260.5,220.2,262.0,218.6,264.5,216.8,265.9,214.2,266.3,214.3,269.5,213.5,272.7,213.1,275.6,213.3,278.7,213.6,280.9,212.8,284.6,213.0,287.0,212.5,290.3,211.3,292.3,209.4,294.5,207.5,296.0,205.7,297.8,203.7,300.3,201.4,304.1,199.2,309.5,196.7,313.6,194.3,316.7,192.6,318.7,190.2,320.6,187.7,322.3,185.9,324.2,185.8,321.7,188.6,321.2,190.4,319.3,192.4,317.4,193.0,315.2,195.6,312.9,196.1,309.5,193.8,309.0,192.3,306.9,192.6,309.4,191.8,312.3,190.2,314.3,188.4,316.6,186.5,317.8,185.4,320.5,184.8,322.9,184.8,325.1,183.6,327.0,182.3,330.8,181.2,333.0,179.2,335.3,176.0,338.3,174.8,336.2,174.8,333.3,176.5,331.2,177.6,329.1,175.2,327.5,173.7,324.8,172.1,322.7,169.9,321.9,168.0,319.9,164.9,317.9,162.8,316.9,161.4,314.9,159.6,313.2,157.6,315.1,156.6,313.1,155.3,311.3,153.5,309.7,151.1,307.4,148.8,306.8,146.2,308.2,146.6,305.3,148.3,303.4,150.6,300.8,152.1,298.3,153.9,295.9,155.6,294.1,157.1,292.3,158.4,290.2,160.8,288.8,163.2,287.3,164.7,285.4,166.9,283.9,169.1,283.5,171.3,281.9,173.5,279.6,173.6,276.9,173.9,274.2,173.6,271.8,172.7,268.9,171.0,267.4,168.7,267.6,166.9,266.2,168.3,263.5,168.4,261.3,169.2,258.4,169.2,255.5,168.2,252.9,166.0,252.5,163.9,253.6,161.5,253.8,160.1,251.1,159.6,248.7,159.3,246.4,158.5,244.1,158.6,241.8,157.3,239.5,154.2,238.9,152.5,237.2,150.6,238.5,148.2,238.8,145.7,238.1,143.1,238.0,140.6,237.6,140.0,235.1,140.1,232.9,140.3,230.4,140.8,227.7,140.0,225.1,139.1,222.7,137.9,220.5,140.1,219.3,138.1,216.9,139.3,214.1,140.7,211.1,141.2,208.1,141.9,205.9,143.0,203.8,141.6,201.3,140.6,198.9,138.8,197.5,137.0,196.2,135.2,193.8,134.7,190.5,135.7,187.9,130.6,187.1,126.6,187.0,123.3,186.8,120.5,186.7,120.1,183.5,119.7,179.9,117.2,177.0,119.4,176.5,119.0,172.4,118.2,169.9,118.0,167.2,116.3,164.8,113.6,163.2,109.4,162.9,106.2,162.9,103.6,160.5,101.4,159.5,98.5,158.3,96.2,157.0,94.8,155.3,91.8,154.9,89.0,153.8,86.7,154.1,83.7,153.5,82.0,151.5,80.1,150.0,78.3,148.4,77.0,146.6,75.7,144.8,75.0,142.6,75.4,140.1,74.4,137.4,75.4,134.5,75.2,131.8,74.2,129.8,71.9,130.3,67.2,130.8,64.5,131.5,60.1,134.7,57.5,135.7,55.4,137.5,52.7,138.2,50.5,140.4,48.5,141.5,46.2,141.9,42.3,140.6,39.3,140.6,37.1,140.4,33.9,141.4,31.2,140.6,30.1,137.4,29.9,133.9,29.8,130.8,30.0,128.4,27.6,129.5,25.7,131.1,21.6,132.4,19.2,132.4,16.7,132.4,15.8,129.6,14.0,127.9,11.0,127.2,7.6,127.2,9.5,124.7,8.5,122.7,6.5,120.7,5.2,118.7,3.6,116.7,2.1,114.4,1.0,112.0,0.3,109.9,2.3,108.6,1.7,106.1,4.0,103.5,6.2,102.5,6.7,99.9,6.7,97.1,8.2,94.5,8.6,91.6,10.4,89.6,12.4,88.1,14.2,86.8,16.5,85.3,19.2,84.5,22.3,84.0,25.2,83.3,27.4,81.7,30.1,81.6,32.0,82.9,34.3,80.3,34.8,77.3,35.3,74.7,35.7,71.8,36.3,68.7,36.8,65.7,37.2,63.2,37.6,61.0,38.2,57.9,38.4,55.6,37.2,53.6,36.8,51.2,35.4,49.5,32.9,47.3,32.7,44.0,32.7,41.7,34.9,40.3,37.0,39.5,39.3,39.9,40.2,37.8,38.1,36.6,35.7,36.4,34.6,34.3,34.6,30.8,36.9,30.2,39.2,30.7,42.7,30.7,46.8,30.7,49.1,30.7,49.0,28.4,50.4,30.1,53.1,28.9,55.0,27.3,57.5,29.6,58.5,31.6,58.5,35.1],[209.9,47.6,212.7,47.1,217.2,47.5,219.6,47.8,220.0,50.2,219.4,52.6,217.9,55.2,216.8,57.7,214.6,58.7,212.4,59.4,210.3,60.5,207.5,60.9,203.8,60.8,201.5,60.3,200.4,57.5,201.7,55.5,199.8,53.5,200.0,51.2,200.7,48.8,202.7,47.0,209.9,47.6]],"Iceland":[[31.8,2.6,32.8,2.3,33.7,1.4,34.7,1.3,33.9,2.1,33.6,3.0,33.7,4.0,34.5,4.1,35.0,4.9,34.8,6.0,35.9,6.4,36.3,7.1,35.9,8.2,37.0,7.7,37.8,7.9,38.4,8.6,39.1,9.0,38.9,9.8,38.8,10.7,38.8,11.6,39.5,12.2,39.3,13.1,38.5,13.3,38.6,14.4,38.0,15.5,37.1,15.6,36.5,16.4,36.7,17.2,36.3,18.0,35.5,18.6,34.6,19.3,33.8,19.3,32.9,19.7,31.6,20.4,30.8,20.9,30.2,21.6,29.3,22.6,28.3,23.2,27.0,23.6,24.9,24.1,24.1,24.7,24.0,25.5,23.2,26.3,22.4,26.6,21.0,27.1,18.7,26.8,17.8,26.4,16.7,25.9,15.1,25.8,14.3,25.1,13.9,24.4,14.3,23.6,13.6,24.2,12.5,23.6,11.5,22.9,10.6,23.0,6.8,23.3,5.9,23.3,5.5,22.3,5.5,21.5,6.3,22.0,7.6,21.6,8.3,21.0,8.9,20.3,9.3,19.4,9.9,18.7,8.6,19.2,8.4,18.3,8.7,17.4,9.6,16.7,8.8,17.0,7.9,17.2,7.3,16.5,7.7,15.7,6.9,15.0,5.9,15.1,3.6,14.8,2.3,15.3,1.4,15.2,1.2,14.4,2.4,14.0,3.2,13.7,4.1,13.3,5.4,13.2,6.2,13.0,7.6,12.8,9.1,12.8,9.6,11.7,8.6,12.2,7.3,11.9,7.7,10.7,9.2,9.8,8.9,9.0,7.8,9.1,6.6,8.3,5.7,8.2,4.9,8.6,3.1,9.2,2.4,9.6,1.6,9.4,0.9,9.0,0.1,8.9,0.5,8.0,1.8,8.4,1.8,7.6,1.5,6.6,3.2,7.3,4.0,6.9,2.9,6.5,2.6,5.7,3.6,5.6,2.9,4.6,3.9,4.3,3.5,3.6,4.1,3.0,5.4,3.8,5.5,4.6,6.6,4.2,6.9,5.0,7.6,4.6,6.3,3.2,5.9,2.5,7.4,2.3,6.8,1.6,5.8,1.8,6.0,0.8,7.3,0.7,8.1,1.2,8.6,1.9,9.3,2.3,10.4,3.8,11.2,4.3,10.8,5.0,11.5,5.5,11.2,6.8,10.2,7.0,10.9,7.7,11.1,8.6,11.6,9.6,11.8,10.6,12.2,9.9,12.6,9.1,12.7,8.3,13.5,7.5,14.1,8.2,14.8,7.0,14.9,6.1,14.8,5.0,15.1,3.8,16.1,4.1,16.6,5.2,17.4,6.3,18.1,4.7,18.3,3.9,19.3,3.5,20.0,3.0,20.7,3.4,21.6,4.9,22.2,5.6,22.6,6.7,22.7,5.4,22.1,3.8,23.5,3.3,24.5,4.6,25.3,4.3,26.1,2.8,27.0,3.3,28.0,3.1,28.6,2.4,28.2,0.7,29.2,0.0,30.1,0.1,30.6,0.8,31.1,1.5,31.4,2.3]],"Denmark":[[21.7,16.9,21.7,17.8,20.9,18.4,20.2,19.1,20.3,20.1,21.0,21.3,19.4,22.1,19.3,23.1,19.3,24.5,19.2,25.3,18.3,25.7,17.7,24.5,17.5,23.4,17.3,22.1,16.4,21.9,15.6,22.0,14.9,20.9,15.0,19.7,14.6,18.8,14.1,18.1,14.3,17.3,15.2,17.4,16.3,16.1,17.1,15.4,17.4,16.5,17.4,17.4,18.3,17.0,18.6,16.0,19.1,14.6,20.0,14.0,21.0,14.1,21.7,14.5,21.6,15.4,21.7,16.9],[7.7,25.3,6.5,25.1,5.7,25.4,4.9,25.1,3.5,24.6,2.4,24.6,2.3,23.3,2.5,22.4,2.4,20.9,2.3,20.1,1.0,19.3,0.0,18.5,0.4,15.9,0.2,13.9,0.3,12.3,0.6,9.8,2.1,10.2,3.0,10.8,3.3,9.6,4.1,8.7,5.0,8.2,5.6,9.0,5.6,8.1,5.9,6.3,4.7,6.3,4.1,7.4,3.5,8.8,2.7,8.9,1.5,8.9,1.2,8.0,2.0,6.5,3.0,5.4,3.9,5.4,4.9,5.0,6.2,5.1,7.4,4.4,8.7,2.2,9.4,1.4,10.8,1.0,12.1,0.0,11.8,0.8,12.0,2.5,12.0,4.3,11.0,6.2,10.8,7.9,10.7,9.7,11.7,10.6,13.4,10.5,13.8,11.2,13.6,12.0,12.9,13.0,11.9,13.3,11.3,12.7,10.3,15.0,10.1,16.2,9.3,16.1,9.3,17.1,8.2,18.1,7.5,18.9,7.3,20.2,7.5,21.4,6.6,22.7,7.3,23.5,7.5,24.4,7.7,25.3],[12.3,18.4,12.8,19.9,13.1,20.9,13.1,22.0,12.1,23.3,11.2,23.3,10.3,23.0,9.0,22.3,8.4,20.6,8.5,19.3,10.6,18.4,11.6,18.9,12.3,18.4],[15.8,24.7,16.7,25.2,17.7,25.4,17.8,26.5,16.9,26.7,14.2,25.7,14.2,24.7,15.3,24.2],[12.7,25.9,12.1,25.2,12.7,24.1,13.3,23.3,13.6,22.4,13.6,23.2,12.8,25.5],[34.3,23.5,33.3,23.5,32.3,22.9,32.4,21.7,34.5,22.5,34.3,23.5]]};
@@ -1206,7 +1208,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
         function pickNation(e) { const b=e.target.getBoundingClientRect(), x=(e.clientX-b.left)*640/b.width, y=(e.clientY-b.top)*680/b.height;
             const i=NATIONS.findIndex(n=>{ const [ox,oy]=PLACE[n.name], small=['Iceland','Denmark'].includes(n.name), s=small?35:n.name==='Japan'?150:330; return x>ox-(small?20:0) && x<ox+s+(small?20:0) && y>oy && y<oy+s+70; });
             if(i>=0) document.getElementById('diplo-list').children[i].scrollIntoView({block:'start',behavior:'smooth'}); }
-
+ 
         // --- NEIGHBOUR COUNTRIES ON THE CITY MAP ---
         const ABROAD=[{n:0,r:-24,c:29,R:16,ground:0},{n:1,r:29,c:-26,R:18,ground:'#dfe9f2'},{n:2,r:29,c:88,R:20,ground:1},{n:3,r:95,c:29,R:26,ground:2}];
         const rowEnd=(dr,S)=>Math.round(Math.sqrt(S*S-dr*dr))+((dr*5%2));
@@ -1297,7 +1299,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
             });
         }
         const isNightNow=()=>{ const h=state.timeProgress*24; return h>=17.5||h<6; };
-
+ 
         // --- LANGUAGE ---
         var lang='en'; try { lang=localStorage.getItem('gg-lang')||'en'; } catch(e) {}
         const rows=t=>t.trim().split('\n').map(l=>l.trimStart().split('='));
@@ -1492,7 +1494,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
         new MutationObserver(ms=>ms.forEach(m=>m.type==='characterData'?trNode(m.target):m.addedNodes.forEach(trTree))).observe(document.body,{subtree:true,childList:true,characterData:true});
         setLang(lang); showMenu('title');
         const toastRaw=spawnToast; spawnToast=(x,y,t,c)=>toastRaw(x,y,tr(t),c);
-
+ 
         // --- TUTORIAL ---
         const q=sel=>()=>document.querySelector(sel);
         const STEPS=[
@@ -1521,7 +1523,7 @@ Data: ${JSON.stringify({results:results(),questions:QUESTIONS,answers})}`,{cache
                 card.top=low?'12px':'auto'; card.bottom=low?'auto':'12px';
             });
         }
-
+ 
         // --- INIT ---
         window.onresize = () => { canvas.width=window.innerWidth; canvas.height=window.innerHeight; offCanvas.width=window.innerWidth; offCanvas.height=window.innerHeight; if(state.view==='city') clampCamera(); };
         window.onload = () => { window.onresize(); initWorld(); load(); requestAnimationFrame(renderLoop); };
