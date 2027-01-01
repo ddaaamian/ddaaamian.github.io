@@ -968,6 +968,7 @@ body *{border-radius:0!important}
                 out.textContent=tr('Sent! Thank you for your reflection.');
             } catch(e) {
                 btn.disabled=false; out.textContent=tr('Could not send. Copy your answers below and give them to the game maker.');
+                out.append(' (Error: ' + (e.message || e) + ')');
                 const box=document.createElement('textarea'); box.readOnly=true; box.rows=8; box.style.cssText='width:100%;background:#fff;color:#2b2529;margin-top:8px';
                 box.value=name+'\n\n'+data.questions.map((x,i)=>`${i+1}. ${x}\n${answers[i]}`).join('\n\n'); out.append(box); box.select();
             }
