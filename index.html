@@ -358,6 +358,8 @@ body *{border-radius:0!important}
     </div>
  
     <script>
+        // Paste your Google Apps Script web app URL (ends in /exec) between the quotes
+        const DRIVE_URL = 'https://script.google.com/macros/s/AKfycbyhbFoey4PFcrgjgBENdiBdDAvQzc3LlDQMPgo6Z6muc31DyAaUku8kuEoSf1p_oRo7YA/exec';
         // --- CONSTANTS & CONFIG ---
         const GRID_SIZE = 60, MAX_DAYS = 100, TILE_W = 60, TILE_H = 30;
         const TOOLS = {
@@ -952,8 +954,6 @@ body *{border-radius:0!important}
             const m=document.getElementById('reflect-modal'); m.classList.remove('hidden'); m.classList.add('flex');
             for(let i=0;i<50;i++) { const c=el('i','','confetti'); c.style.cssText=`left:${Math.random()*100}vw;background:${['#e8502f','#f4b41c','#3a7a44','#3f78a8'][i%4]};animation-duration:${2+Math.random()*2}s`; m.append(c); setTimeout(()=>c.remove(),4200); }
         }
-        // Paste your Google Apps Script web app URL (ends in /exec) between the quotes
-        const DRIVE_URL = '';
         async function sendReflection() {
             const out=document.getElementById('reflect-result'), btn=document.getElementById('reflect-send');
             const answers=[...document.querySelectorAll('#reflect-questions textarea')].map(t=>t.value.trim());
